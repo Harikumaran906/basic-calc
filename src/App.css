@@ -1,0 +1,92 @@
+/* simple css. not fancy. works. */
+
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+.box {
+  width: 360px;
+  border: 2px solid #222;
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.title {
+  margin: 0;
+  font-size: 22px;
+}
+
+.sub {
+  margin: 6px 0 14px;
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+.display {
+  width: 100%;
+  min-height: 54px;
+  border: 2px solid #222;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 22px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  overflow-x: auto;
+  margin-bottom: 12px;
+}
+
+.display.err {
+  border-color: #b00020;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.btn {
+  padding: 14px 10px;
+  font-size: 18px;
+  border: 2px solid #222;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn.op {
+  font-weight: bold;
+}
+
+.btn.danger {
+  border-color: #b00020;
+}
+
+.btn.equal {
+  grid-row: span 2;
+  font-weight: bold;
+}
+
+.btn.zero {
+  grid-column: span 2;
+}
+
+.help {
+  margin-top: 12px;
+  font-size: 12px;
+  opacity: 0.8;
+}
