@@ -17,7 +17,6 @@ export default function App() {
     else if (val === "=") dispatch(equals());
   }
 
-  // keyboard support (basic)
   useEffect(() => {
     function onKeyDown(e) {
       const k = e.key;
@@ -34,14 +33,12 @@ export default function App() {
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
     <div className="page">
       <div className="box">
         <h2 className="title">Basic Calculator</h2>
-        <p className="sub">i made this with react + redux. it's basic ok 😭</p>
 
         <div className={"display " + (error ? "err" : "")}>
           {displayValue}

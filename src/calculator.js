@@ -1,5 +1,4 @@
-// this file is basically the "brain" of the calculator
-// redux calls this function with actions and we update the state
+
 
 function isOperator(ch) {
   return ch === "+" || ch === "-" || ch === "*" || ch === "/";
@@ -11,8 +10,6 @@ function precedence(op) {
   return 0;
 }
 
-// "12+3*4" -> ["12","+","3","*","4"]
-// supports negative numbers: "-5+2" and "3*-2"
 function tokenize(expr) {
   const tokens = [];
   let num = "";
@@ -33,7 +30,6 @@ function tokenize(expr) {
         num = "";
       }
 
-      // unary minus support
       const prev = tokens.length > 0 ? tokens[tokens.length - 1] : null;
       if (ch === "-" && (prev === null || isOperator(prev))) {
         num = "-";
@@ -110,7 +106,6 @@ function evalPostfix(postfix) {
 function safeEvalExpression(expr) {
   let cleaned = expr.trim();
 
-  // remove trailing operators like "12+"
   while (cleaned.length > 0 && isOperator(cleaned[cleaned.length - 1])) {
     cleaned = cleaned.slice(0, -1);
   }
@@ -121,15 +116,14 @@ function safeEvalExpression(expr) {
   const postfix = infixToPostfix(tokens);
   const result = evalPostfix(postfix);
 
-  // simple rounding to avoid ugly floating issues
   const rounded = Number(result.toFixed(10));
   return String(rounded);
 }
 
 const initialState = {
-  expression: "0", // what user typed
-  result: null,    // last answer after =
-  error: null,     // error message
+  expression: "0",
+  result: null,
+  error: null,
 };
 
 export default function calculator(state = initialState, action) {
@@ -142,7 +136,6 @@ export default function calculator(state = initialState, action) {
 
       let exp = state.expression;
 
-      // if result is showing, treat it like expression now
       if (state.result !== null) exp = state.result;
 
       if (exp.length <= 1) return { ...state, expression: "0", result: null, error: null };
@@ -180,7 +173,6 @@ export default function calculator(state = initialState, action) {
 
       const exp = state.expression;
 
-      // check last number part if it already has a dot
       let i = exp.length - 1;
       while (i >= 0 && !isOperator(exp[i])) i--;
       const lastNum = exp.slice(i + 1);
@@ -202,7 +194,6 @@ export default function calculator(state = initialState, action) {
       let exp = state.expression;
       if (state.result !== null) exp = state.result;
 
-      // replace operator if user clicks operators again and again
       if (isOperator(exp[exp.length - 1])) {
         exp = exp.slice(0, -1) + op;
         return { ...state, expression: exp, result: null, error: null };
@@ -227,7 +218,6 @@ export default function calculator(state = initialState, action) {
   }
 }
 
-// actions (simple)
 export const clearCalc = () => ({ type: "CLEAR" });
 export const backspace = () => ({ type: "BACKSPACE" });
 export const addDigit = (d) => ({ type: "ADD_DIGIT", payload: d });
